@@ -1,7 +1,6 @@
 # defaults/main.yml
 ---
 
-
 # Process Management
 teleport_package: teleport
 teleport_package_state: present
@@ -99,14 +98,14 @@ teleport_ssh_cgroup_path: "/cgroup2"
 teleport_ssh_recording_root_path: "/teleport"
 # PAM integration configuration
 # Default: enabled yes, service_name "sshd", use_pam_auth true
-teleport_ssh_pam_enabled: true
+teleport_ssh_pam_enabled: false
 teleport_ssh_pam_service_name: "sshd"
 teleport_ssh_use_pam_auth: true
 # Enables TCP forwarding (default: true)
 teleport_ssh_port_forwarding: true
 # X11 forwarding settings
 # Default: enabled yes, display_offset 10, max_display 1010 (display_offset + 1000)
-teleport_ssh_x11_enabled: true
+teleport_ssh_x11_enabled: false
 teleport_ssh_x11_display_offset: 10
 teleport_ssh_x11_max_display: 1010
 # Enables remote file operations via SCP/SFTP (default: true)

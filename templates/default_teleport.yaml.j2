@@ -63,12 +63,12 @@ ssh_service:
     cgroup_path: "{{ teleport_ssh_cgroup_path | default('/cgroup2') }}"
     root_path: "{{ teleport_ssh_recording_root_path | default('/teleport') }}"
   pam:
-    enabled: {{ teleport_ssh_pam_enabled | default(true) | bool | ternary('yes', 'no') }}
+    enabled: {{ teleport_ssh_pam_enabled | default(false) | bool | ternary('yes', 'no') }}
     service_name: "{{ teleport_ssh_pam_service_name | default('sshd') }}"
     use_pam_auth: {{ teleport_ssh_use_pam_auth | default(true) | bool | ternary('yes', 'no') }}
   port_forwarding: {{ teleport_ssh_port_forwarding | default(true) | bool | ternary('yes', 'no') }}
   x11:
-    enabled: {{ teleport_ssh_x11_enabled | default(true) | bool | ternary('yes', 'no') }}
+    enabled: {{ teleport_ssh_x11_enabled | default(true) | bool | ternary('false', 'no') }}
     display_offset: {{ teleport_ssh_x11_display_offset | default(10) }}
     max_display: {{ teleport_ssh_x11_max_display | default(1010) }}
   ssh_file_copy: {{ teleport_ssh_file_copy | default(true) | bool | ternary('yes', 'no') }}
